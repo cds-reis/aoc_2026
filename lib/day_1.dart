@@ -8,14 +8,11 @@ int day1Part1(List<int> ids) {
   return multiplyTop3Ids(top3);
 }
 
-int multiplyTop3Ids(List<(ID, Amount)> top3) {
-  return top3
-      .map((entry) => entry.$1)
-      .fold(1, (previousValue, element) => previousValue * element.value);
-}
-
-List<(ID, Amount)> findTop3(Map<ID, Amount> amountById) {
-  return sortIDsByAmount(amountById).reversed.take(3).toList();
+Map<ID, Amount> groupAmountsById(List<int> ids) {
+  return ids.groupFoldBy<ID, Amount>(
+    ID.new,
+    (previous, _) => previous?.addOne() ?? .one,
+  );
 }
 
 List<(ID, Amount)> sortIDsByAmount(Map<ID, Amount> amountById) {
@@ -25,11 +22,14 @@ List<(ID, Amount)> sortIDsByAmount(Map<ID, Amount> amountById) {
       .toList();
 }
 
-Map<ID, Amount> groupAmountsById(List<int> ids) {
-  return ids.groupFoldBy<ID, Amount>(
-    ID.new,
-    (previous, _) => previous?.addOne() ?? .one,
-  );
+List<(ID, Amount)> findTop3(Map<ID, Amount> amountById) {
+  return sortIDsByAmount(amountById).reversed.take(3).toList();
+}
+
+int multiplyTop3Ids(List<(ID, Amount)> top3) {
+  return top3
+      .map((entry) => entry.$1)
+      .fold(1, (previousValue, element) => previousValue * element.value);
 }
 
 extension type const ID(final int value) implements Object;
