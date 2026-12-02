@@ -1,8 +1,18 @@
 import 'dart:io';
 
-Future<List<String>> readFile(String inputFile) async {
+List<String> readFileFromArgs(List<String> arguments) {
+  final inputFile = arguments.firstOrNull;
+
+  if (inputFile == null) {
+    throw Exception('Please provide the input file path as an argument.');
+  }
+
+  return readFile(inputFile);
+}
+
+List<String> readFile(String inputFile) {
   try {
-    final lines = await File(inputFile).readAsLines();
+    final lines = File(inputFile).readAsLinesSync();
 
     return lines
         .map((line) => line.trim())
