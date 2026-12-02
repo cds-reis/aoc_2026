@@ -1,7 +1,7 @@
-import 'dart:io';
-
 import 'package:aoc_2026/day_1.dart';
 import 'package:collection/collection.dart';
+
+import 'common.dart';
 
 Future<void> main(List<String> arguments) async {
   final fileInput = arguments.firstOrNull;
@@ -11,7 +11,7 @@ Future<void> main(List<String> arguments) async {
     return;
   }
 
-  final ids = await readFile(fileInput);
+  final ids = (await readFile(fileInput)).map(int.parse).toList();
 
   final result1 = day1Part1(ids);
 
@@ -20,18 +20,4 @@ Future<void> main(List<String> arguments) async {
   final result2 = day1Part2(ids);
 
   print(result2);
-}
-
-Future<List<int>> readFile(String inputFile) async {
-  try {
-    final lines = await File(inputFile).readAsLines();
-
-    return lines
-        .map((line) => line.trim())
-        .where((line) => line.isNotEmpty)
-        .map(int.parse)
-        .toList();
-  } on Exception catch (e) {
-    throw Exception('Error reading file $inputFile: $e');
-  }
 }
