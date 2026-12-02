@@ -13,9 +13,13 @@ Future<void> main(List<String> arguments) async {
 
   final ids = await readFile(fileInput);
 
-  final result = day1Part1(ids);
+  final result1 = day1Part1(ids);
 
-  print(result);
+  print(result1);
+
+  final result2 = day1Part2(ids);
+
+  print(result2);
 }
 
 Future<List<int>> readFile(String inputFile) async {

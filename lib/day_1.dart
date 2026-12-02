@@ -5,7 +5,15 @@ int day1Part1(List<int> ids) {
 
   final top3 = findTop3(amountById);
 
-  return multiplyTop3Ids(top3);
+  return multiplyIds(top3);
+}
+
+int day1Part2(List<int> ids) {
+  final amountById = groupAmountsById(ids);
+
+  final bottom3 = findBottom3(amountById);
+
+  return multiplyIds(bottom3);
 }
 
 Map<ID, Amount> groupAmountsById(List<int> ids) {
@@ -26,7 +34,11 @@ List<(ID, Amount)> findTop3(Map<ID, Amount> amountById) {
   return sortIDsByAmount(amountById).reversed.take(3).toList();
 }
 
-int multiplyTop3Ids(List<(ID, Amount)> top3) {
+List<(ID, Amount)> findBottom3(Map<ID, Amount> amountById) {
+  return sortIDsByAmount(amountById).take(3).toList();
+}
+
+int multiplyIds(List<(ID, Amount)> top3) {
   return top3
       .map((entry) => entry.$1)
       .fold(1, (previousValue, element) => previousValue * element.value);
