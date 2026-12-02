@@ -6,10 +6,20 @@
     "configurations": [
         {
             "name": "day_1",
+            "program": "bin/day_2.dart",
             "request": "launch",
             "type": "dart",
             "args": [
                 "inputs/day_1.txt"
+            ]
+        },
+        {
+            "name": "day_2",
+            "program": "bin/day_2.dart",
+            "request": "launch",
+            "type": "dart",
+            "args": [
+                "inputs/day_2.txt"
             ]
         }
     ]
